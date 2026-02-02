@@ -84,6 +84,14 @@ export default function Home({ posts: defaultPosts }) {
 }
 
 export async function getStaticProps() {
+  if (!process.env.NEXT_PUBLIC_API_ENDPOINT) {
+    return {
+      props: {
+        posts: []
+      }
+    };
+  }
+
   const posts = await getAllPosts();
 
   return {
